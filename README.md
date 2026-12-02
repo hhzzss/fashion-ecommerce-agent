@@ -1,6 +1,6 @@
 # 服装电商售后与导购 Agent
 
-在原有 Streamlit + Chroma 服装 RAG 上加入 Qwen / APIKL Responses 工具调用、商品与订单数据、SQLite/MySQL、FastAPI 和任务评测。
+在原有 Streamlit + Chroma 服装 RAG 上加入 APIKL Responses 工具调用、商品与订单数据、SQLite/MySQL、FastAPI 和任务评测。
 
 > 帮我查一下订单 A1001，这件衣服能不能退？如果不能退，应该怎么清洗？
 
