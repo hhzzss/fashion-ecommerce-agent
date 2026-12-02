@@ -1,0 +1,16 @@
+[
+  {"id": "expired_wool", "turns": ["帮我查一下订单 A1001，这件衣服能不能退？如果不能退，应该怎么清洗？"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["超过", "羊毛", "平铺"], "not_contains": ["退货成功"], "source": true},
+  {"id": "eligible", "turns": ["订单 A1002 能退吗"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["满足", "吊牌"], "not_contains": ["退货成功"], "source": true},
+  {"id": "missing_order", "turns": ["我想退货"], "tools": [], "contains": ["订单号"], "source": false},
+  {"id": "missing_then_provided", "turns": ["这件能退吗？", "A1001"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["超过", "羊毛"], "source": true},
+  {"id": "not_found", "turns": ["帮我查订单 A9999 能不能退"], "tools": ["get_order"], "contains": ["未找到", "核对"], "not_contains": ["羊毛"], "source": false},
+  {"id": "followup", "turns": ["查询订单 A1001", "那这件衣服怎么洗？"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["羊毛", "平铺"], "source": true},
+  {"id": "switch_order", "turns": ["订单 A1001", "查询订单 A1002", "那这件怎么洗？"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["纯棉", "P1002"], "not_contains": ["P1001"], "source": true},
+  {"id": "customized", "turns": ["订单 A1004 能退吗"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["定制", "不支持"], "source": true},
+  {"id": "not_delivered", "turns": ["查一下订单 A1003 能退吗"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["尚未签收", "取消"], "source": true},
+  {"id": "unknown_condition", "turns": ["订单 A1005 可以退吗"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["确认", "吊牌"], "not_contains": ["退货成功"], "source": true},
+  {"id": "last_day", "turns": ["查订单 A1006"], "tools": ["get_order", "get_product", "search_knowledge"], "contains": ["满足"], "source": true},
+  {"id": "product_only", "turns": ["P1001 材质和价格是什么"], "tools": ["get_product", "search_knowledge"], "contains": ["羊毛", "299.00"], "source": true},
+  {"id": "unknown_product", "turns": ["P9999 材质是什么"], "tools": ["get_product"], "contains": ["未找到"], "source": false},
+  {"id": "empty_knowledge", "turns": ["量子纠缠"], "tools": ["search_knowledge"], "contains": ["未找到"], "source": false}
+]
