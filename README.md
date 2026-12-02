@@ -38,7 +38,7 @@ Embedding 继续读取独立的 DASHSCOPE_API_KEY，两家服务的 Key 不可�
 没有可用的 Embedding Key 时可显式设 USE_VECTOR_SEARCH=false 使用本地文本检索，页面会标明当前检索方式。
 项目 .env 已由 .gitignore 排除，不需要设置 Windows 用户级模型密钥。
 
-使用 Qwen 对话时在 .env 中配置 DASHSCOPE_API_KEY，可配置 QWEN_MODEL 和 QWEN_BASE_URL；参考 .env.example。使用 APIKL 对话时按上节配置独立的模型 Key。密钥仅保存在项目 .env，不写入代码。2026-12-01 已验证 APIKL 对话与 DashScope Embedding 接口均可连接。
+使用自行接入的 api 对话时在 .env 中配置 APIKL_API_KEY，APIKL_BASE_URL` 和 APIKL_MODEL，并设置 LLM_PROVIDER=apikl。文本向量化使用阿里云百炼的 text-embedding-v4，在同一 .env 文件中配置独立的 DASHSCOPE_API_KEY；参考 .env.example。使用 APIKL 对话时按上节配置独立的模型 Key。密钥仅保存在项目 .env，不写入代码。2026-12-01 已验证 APIKL 对话与 DashScope Embedding 接口均可连接。
 
 Key 可用后执行：
 
@@ -71,7 +71,7 @@ python -m uvicorn api:app --host 127.0.0.1 --port 8000
 
 默认 data/shop.db 为 SQLite；配置 DATABASE_URL=mysql+pymysql://... 切换 MySQL。提供 compose.yaml 启动 MySQL 8.4 和 verify_mysql.py 进行真实连接核验，容器数据保存在项目的 data/mysql。也可以通过 DATABASE_URL 连接已有的 MySQL 实例。修改配置后重启 Streamlit 或 FastAPI。
 
-完整教程：[一周学习路线](docs/一周学习路线.md)、[SQL 练习](docs/sql_practice.sql)、[设计与边界](docs/design.md)。这些是学习用本地 API，按单进程运行，尚无登录与订单归属校验。
+完整教程：[一周学习路线](docs/一周学习路线.md)、[SQL 练习](docs/sql_practice.sql)、[设计与边界](docs/design.md)。
 
 ## MySQL 与大模型联调演示
 
